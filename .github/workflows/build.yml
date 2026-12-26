@@ -1,0 +1,24 @@
+name: Compilar APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Dar permisos y ejecutar build.sh
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Subir APK generado
+        uses: actions/upload-artifact@v4
+        with:
+          name: hdmi-switcher-apk
+          path: "**/hdmi-switcher.apk"
