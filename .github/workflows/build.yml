@@ -16,7 +16,6 @@ jobs:
         run: |
           chmod +x build.sh
           ./build.sh
-          sudo mv $(sudo find . -name "hdmi-switcher.apk" | head -n 1) ./hdmi-switcher.apk
           sudo chown $USER:$USER ./hdmi-switcher.apk
 
       - name: Subir APK generado
